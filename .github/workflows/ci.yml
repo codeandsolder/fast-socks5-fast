@@ -23,3 +23,13 @@ jobs:
         ${{ !startsWith(github.ref, 'refs/tags/') && '[{"name":"all-features","cargo":["--locked","--all-targets","--all-features"],"allow-test-panics":true}]' || '' }}
       test-suites: |
         [{"name":"all-features","cargo":["--locked","--all-features"],"doctests":["--locked","--all-features"]}]
+
+  merge-gate:
+    name: SOCKS build merge gate
+    needs: [rust]
+    if: ${{ always() }}
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@e729629bbe50587a859aecc7da8d606878490e88 # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["rust","success"]]
