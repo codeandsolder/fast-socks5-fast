@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:best-practices",
-    "github>codeandsolder/ci-workflows:renovate-fleet"
+    "github>codeandsolder/ci-workflows:renovate-fleet",
+    "github>codeandsolder/ci-workflows:renovate-native-automerge"
   ],
   "lockFileMaintenance": {
     "enabled": true,
