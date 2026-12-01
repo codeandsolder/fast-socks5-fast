@@ -966,13 +966,13 @@ async fn local_transport_and_method_metadata_need_not_cross_threads() -> TestRes
     let stream = Socks5ServerProtocol::start(stream)
         .negotiate_auth(&[LocalAuthentication(&calls)])
         .await?;
-    assert!(stream.input.is_empty());
+    assert_eq!(stream.input, []);
     assert_eq!(calls.get(), 1);
     assert_eq!(output.borrow().as_slice(), &[5, 0x80]);
 
     let output = std::cell::RefCell::new(Vec::new());
     let stream = AuthReplyFaultStream::new(&[5, 1, 2, 1, 1, b'u', 1, b'p'], &output, Fault::Never);
-    let expected = std::rc::Rc::new([b'u', b'p']);
+    let expected = std::rc::Rc::new(*b"up");
     let _ = Socks5ServerProtocol::accept_password_auth(stream, move |user, pass| {
         let expected = expected;
         user == &expected[..1] && pass == &expected[1..]
